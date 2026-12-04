@@ -3,141 +3,166 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#14072e" />
-    <meta name="description" content="Banana Tumble — фруктовий tumble-слот 6×5 з каскадами, множниками та фріспінами на PIXI." />
-    <title>Banana Tumble — фруктовий слот</title>
+    <meta name="theme-color" content="#0d0820" />
+    <meta name="description" content="Banana Tumble — фруктовий tumble-слот 6×5 з каскадами, множниками та фріспінами. Демо-гра на PIXI." />
+    <title>Banana Tumble</title>
   </head>
   <body>
-    <div class="sky" aria-hidden="true">
-      <div class="sky-glow sky-glow--a"></div>
-      <div class="sky-glow sky-glow--b"></div>
-      <div class="sky-glow sky-glow--c"></div>
-      <div class="palm palm--left">🌴</div>
-      <div class="palm palm--right">🌴</div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.3" fill="currentColor"/></symbol>
+        <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L5 13h6l-1 9 8-11h-6l1-9z" fill="currentColor"/></symbol>
+        <symbol id="i-auto" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></symbol>
+        <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+        <symbol id="i-spin" viewBox="0 0 64 64"><path d="M32 10a22 22 0 0 1 21 15" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M53 13v12H41" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 54a22 22 0 0 1-21-15" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M11 51V39h12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-flower" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="12" cy="6" rx="3.2" ry="4.6"/><ellipse cx="12" cy="18" rx="3.2" ry="4.6"/><ellipse cx="6" cy="12" rx="4.6" ry="3.2"/><ellipse cx="18" cy="12" rx="4.6" ry="3.2"/></g><circle cx="12" cy="12" r="2.6" fill="#ffd25c"/></symbol>
+      </defs>
+    </svg>
+
+    <!-- loading screen -->
+    <div class="loader" id="loader">
+      <div class="loader-inner">
+        <div class="logo logo--loader"><span class="logo-a">BANANA</span><span class="logo-b">TUMBLE</span></div>
+        <div class="loader-bar"><i id="loader-fill"></i></div>
+        <p class="loader-status" id="loader-status">Завантаження…</p>
+        <div class="loader-actions" id="loader-actions" hidden>
+          <button class="btn-primary" id="play-sound">Грати зі звуком</button>
+          <button class="btn-ghost" id="play-mute">Без звуку</button>
+        </div>
+        <p class="loader-note">Демо-гра · кредити не мають грошової цінності · 18+</p>
+      </div>
     </div>
 
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="Banana Tumble — головна">
-        <span class="brand-mark">🍌</span>
-        <span class="brand-name">banana<span>tumble</span></span>
-      </a>
-      <div class="topbar-center"><span class="live-dot"></span> ДЕМО-РЕЖИМ · КРЕДИТИ НЕ Є ГРОШИМА</div>
-      <button class="icon-btn sound-toggle" id="sound-toggle" aria-label="Увімкнути звук" title="Звук">
-        <span id="sound-icon">🔇</span><span class="sound-label">ЗВУК</span>
-      </button>
-    </header>
+    <div class="backdrop" aria-hidden="true">
+      <div class="bd-sun"></div>
+      <div class="bd-rays"></div>
+      <div class="bd-horizon"></div>
+      <div class="bd-vignette"></div>
+    </div>
 
-    <main class="casino">
-      <div class="cabinet" id="cabinet">
-        <aside class="side-panel">
-          <div class="logo3d" aria-label="Banana Tumble">
-            <span class="logo-top">BANANA</span>
-            <span class="logo-bottom">TUMBLE</span>
-            <span class="logo-fruit">🍌</span>
-          </div>
+    <div class="client">
+      <header class="hud-top">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <span class="brand-name">Banana Tumble</span>
+          <span class="chip">DEMO</span>
+        </div>
+        <div class="hud-top-actions">
+          <button class="icon-btn" id="sound-toggle" aria-label="Увімкнути звук" title="Звук"><svg><use href="#i-mute" id="sound-icon"/></svg></button>
+          <button class="icon-btn" id="info-button" aria-label="Правила та виплати" title="Правила"><svg><use href="#i-info"/></svg></button>
+          <button class="icon-btn" id="full-button" aria-label="На весь екран" title="На весь екран"><svg><use href="#i-full"/></svg></button>
+        </div>
+      </header>
 
+      <main class="play" id="cabinet">
+        <aside class="side side--left">
           <button class="buy-card" id="buy-button">
-            <span class="buy-shine"></span>
-            <span class="buy-title">КУПИТИ<br />ФРІСПІНИ</span>
-            <span class="buy-price"><i>◉</i> <b id="buy-price">200,00</b></span>
+            <span class="buy-glow"></span>
+            <span class="buy-icon"><svg><use href="#i-flower"/></svg></span>
+            <span class="buy-title">Купити<br />фріспіни</span>
+            <span class="buy-price" id="buy-price">200,00</span>
+            <span class="buy-sub">10 фріспінів · ×100 ставки</span>
           </button>
-
-          <div class="feature-card">
-            <div class="feature-row"><span class="feature-icon">🍒</span><span><b>8+ однакових</b> будь-де на полі — виграш</span></div>
-            <div class="feature-row"><span class="feature-icon">⇣</span><span><b>Каскади:</b> виграшні фрукти вибухають, нові падають згори</span></div>
-            <div class="feature-row"><span class="feature-icon">🌺</span><span><b>4+ квітки</b> — 10 фріспінів зі сферами-множниками до ×100</span></div>
+          <div class="panel feature">
+            <h3>Як виграти</h3>
+            <ol>
+              <li><span><b>8+ однакових</b> фруктів будь-де на полі</span></li>
+              <li><span><b>Каскад:</b> виграшні вибухають, нові падають згори</span></li>
+              <li><span><b>4+ квітки</b> запускають фріспіни зі сферами-множниками</span></li>
+            </ol>
           </div>
         </aside>
 
-        <section class="stage" id="stage">
-          <div class="fs-hud" id="fs-hud" hidden>
-            <span>ФРІСПІНИ</span><b id="fs-left">10</b>
-            <span class="fs-sep"></span>
-            <span>ВИГРАШ</span><b id="fs-win">0,00</b>
-          </div>
+        <section class="center">
+          <div class="logo"><span class="logo-a">BANANA</span><span class="logo-b">TUMBLE</span></div>
           <div class="board-tilt" id="board-tilt">
-            <div class="board-bezel">
-              <div class="bezel-lights" aria-hidden="true">
-                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-              </div>
+            <div class="fs-hud" id="fs-hud" hidden>
+              <span>Фріспіни</span><b id="fs-left">10</b>
+              <i></i>
+              <span>Виграш</span><b id="fs-win">0,00</b>
+            </div>
+            <div class="board-frame">
               <div class="canvas-wrap" id="canvas-wrap">
                 <div id="game-canvas" aria-label="Ігрове поле 6 на 5"></div>
               </div>
             </div>
           </div>
         </section>
-      </div>
 
-      <div class="message-strip" aria-live="polite"><span id="message">8+ ОДНАКОВИХ ФРУКТІВ БУДЬ-ДЕ — ВИГРАШ · КАСКАДИ ТРИВАЮТЬ, ПОКИ Є ВИГРАШІ</span></div>
+        <aside class="side side--right">
+          <div class="panel paymini">
+            <h3>Топ-виплати <small>12+</small></h3>
+            <div id="paymini"></div>
+          </div>
+          <div class="panel multi">
+            <div class="orb-preview"><span>×100</span></div>
+            <p>Сфери-множники до <b>×100</b> у фріспінах сумуються й множать виграш</p>
+          </div>
+        </aside>
+      </main>
 
-      <div class="control-bar">
-        <button class="icon-btn info-btn" id="info-button" aria-label="Правила гри та таблиця виплат">i</button>
+      <div class="ticker" aria-live="polite"><span id="message">8+ однакових фруктів будь-де — виграш</span></div>
 
-        <div class="readout">
-          <span class="readout-label">БАЛАНС</span>
-          <strong id="balance">5 000,00</strong>
-        </div>
-
-        <div class="readout readout--bet">
-          <span class="readout-label">СТАВКА</span>
-          <div class="bet-stepper">
-            <button id="bet-down" aria-label="Зменшити ставку">−</button>
+      <footer class="hud-bottom">
+        <div class="hud-group hud-group--left">
+          <div class="meter">
+            <span class="meter-label">Кредит</span>
+            <strong id="balance">5 000,00</strong>
+          </div>
+          <div class="meter">
+            <span class="meter-label">Ставка</span>
             <strong id="bet">2,00</strong>
-            <button id="bet-up" aria-label="Збільшити ставку">+</button>
           </div>
         </div>
 
-        <div class="readout readout--win">
-          <span class="readout-label">ВИГРАШ</span>
-          <strong id="win-amount">0,00</strong>
-        </div>
-
-        <div class="action-cluster">
-          <button class="round-btn" id="turbo-button" aria-pressed="false" title="Турбо">
-            <span>⚡</span><small>ТУРБО</small>
-          </button>
+        <div class="hud-group hud-group--center">
+          <button class="ctrl" id="bet-down" aria-label="Зменшити ставку"><svg><use href="#i-minus"/></svg></button>
+          <button class="ctrl ctrl--toggle" id="auto-button" aria-pressed="false" aria-label="Автогра" title="Автогра"><svg><use href="#i-auto"/></svg></button>
           <button class="spin-button" id="spin-button" aria-label="Крутити (пробіл)">
-            <span class="spin-ring"></span>
-            <svg class="spin-arrows" viewBox="0 0 64 64" aria-hidden="true">
-              <path d="M32 10a22 22 0 0 1 21 15" />
-              <path d="M53 13v12H41" />
-              <path d="M32 54a22 22 0 0 1-21-15" />
-              <path d="M11 51V39h12" />
-            </svg>
+            <span class="spin-halo"></span>
+            <svg class="spin-arrows"><use href="#i-spin"/></svg>
           </button>
-          <button class="round-btn" id="auto-button" aria-pressed="false" title="Автогра">
-            <span>⟳</span><small>АВТО</small>
-          </button>
+          <button class="ctrl ctrl--toggle" id="turbo-button" aria-pressed="false" aria-label="Турбо" title="Турбо"><svg><use href="#i-bolt"/></svg></button>
+          <button class="ctrl" id="bet-up" aria-label="Збільшити ставку"><svg><use href="#i-plus"/></svg></button>
         </div>
-      </div>
 
-      <footer>ЛИШЕ ДЛЯ РОЗВАГИ · ЖОДНИХ РЕАЛЬНИХ ГРОШЕЙ · ПРОБІЛ — ОБЕРТ <span>© 2026 BANANA TUMBLE</span></footer>
-    </main>
+        <div class="hud-group hud-group--right">
+          <div class="meter meter--win">
+            <span class="meter-label">Виграш</span>
+            <strong id="win-amount">0,00</strong>
+          </div>
+        </div>
+      </footer>
+    </div>
 
     <div class="toast" id="toast" role="status"></div>
 
     <div class="modal-backdrop" id="modal" aria-hidden="true">
       <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <button class="modal-close" data-close aria-label="Закрити">×</button>
-        <div class="eyebrow">ПРАВИЛА ГРИ</div>
+        <div class="eyebrow">Правила гри</div>
         <h2 id="modal-title">Таблиця виплат</h2>
-        <p>Поле 6×5. Виплата — за <b>8 і більше</b> однакових фруктів у будь-якому місці. Після виграшу фрукти вибухають, а нові падають згори, доки є нові комбінації.</p>
+        <p>Поле 6×5. Виплата — за <b>8 і більше</b> однакових фруктів у будь-якому місці. Після виграшу фрукти вибухають, нові падають згори, доки утворюються нові комбінації.</p>
         <div class="paytable" id="paytable"></div>
-        <p><b>🌺 Квітка-скаттер:</b> 4 / 5 / 6+ = ×3 / ×5 / ×100 ставки та 10 фріспінів. У фріспінах 3+ квітки додають ще 5.</p>
+        <p><b>Квітка-скаттер:</b> 4 / 5 / 6+ = ×3 / ×5 / ×100 ставки та 10 фріспінів. У фріспінах 3+ квітки додають ще 5.</p>
         <p><b>Сфери-множники</b> (×2 – ×100) з’являються лише у фріспінах. Якщо каскад приніс виграш, усі сфери на полі сумуються й множать його.</p>
-        <p class="modal-footnote">Кредити — демонстраційні. Гра не має грошових виплат.</p>
+        <p class="modal-footnote">Кредити — демонстраційні. Гра не має грошових виплат. Пробіл — оберт.</p>
       </section>
     </div>
 
     <div class="modal-backdrop" id="buy-modal" aria-hidden="true">
       <section class="modal-card modal-card--buy" role="dialog" aria-modal="true" aria-labelledby="buy-title">
         <button class="modal-close" data-close aria-label="Закрити">×</button>
-        <div class="buy-flower">🌺</div>
+        <div class="buy-modal-icon"><svg><use href="#i-flower"/></svg></div>
         <h2 id="buy-title">Купити 10 фріспінів?</h2>
-        <p>Вартість: <b id="buy-modal-price">200,00</b> демо-кредитів (×100 ставки)</p>
+        <p>Вартість <b id="buy-modal-price">200,00</b> демо-кредитів (×100 ставки)</p>
         <div class="modal-actions">
-          <button class="ghost-btn" data-close>Скасувати</button>
-          <button class="gold-btn" id="buy-confirm">Купити</button>
+          <button class="btn-ghost" data-close>Скасувати</button>
+          <button class="btn-primary" id="buy-confirm">Купити</button>
         </div>
       </section>
     </div>
