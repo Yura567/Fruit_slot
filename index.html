@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#14072e" />
+    <meta name="description" content="Banana Tumble — фруктовий tumble-слот 6×5 з каскадами, множниками та фріспінами на PIXI." />
+    <title>Banana Tumble — фруктовий слот</title>
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true">
+      <div class="sky-glow sky-glow--a"></div>
+      <div class="sky-glow sky-glow--b"></div>
+      <div class="sky-glow sky-glow--c"></div>
+      <div class="palm palm--left">🌴</div>
+      <div class="palm palm--right">🌴</div>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Banana Tumble — головна">
+        <span class="brand-mark">🍌</span>
+        <span class="brand-name">banana<span>tumble</span></span>
+      </a>
+      <div class="topbar-center"><span class="live-dot"></span> ДЕМО-РЕЖИМ · КРЕДИТИ НЕ Є ГРОШИМА</div>
+      <button class="icon-btn sound-toggle" id="sound-toggle" aria-label="Увімкнути звук" title="Звук">
+        <span id="sound-icon">🔇</span><span class="sound-label">ЗВУК</span>
+      </button>
+    </header>
+
+    <main class="casino">
+      <div class="cabinet" id="cabinet">
+        <aside class="side-panel">
+          <div class="logo3d" aria-label="Banana Tumble">
+            <span class="logo-top">BANANA</span>
+            <span class="logo-bottom">TUMBLE</span>
+            <span class="logo-fruit">🍌</span>
+          </div>
+
+          <button class="buy-card" id="buy-button">
+            <span class="buy-shine"></span>
+            <span class="buy-title">КУПИТИ<br />ФРІСПІНИ</span>
+            <span class="buy-price"><i>◉</i> <b id="buy-price">200,00</b></span>
+          </button>
+
+          <div class="feature-card">
+            <div class="feature-row"><span class="feature-icon">🍒</span><span><b>8+ однакових</b> будь-де на полі — виграш</span></div>
+            <div class="feature-row"><span class="feature-icon">⇣</span><span><b>Каскади:</b> виграшні фрукти вибухають, нові падають згори</span></div>
+            <div class="feature-row"><span class="feature-icon">🌺</span><span><b>4+ квітки</b> — 10 фріспінів зі сферами-множниками до ×100</span></div>
+          </div>
+        </aside>
+
+        <section class="stage" id="stage">
+          <div class="fs-hud" id="fs-hud" hidden>
+            <span>ФРІСПІНИ</span><b id="fs-left">10</b>
+            <span class="fs-sep"></span>
+            <span>ВИГРАШ</span><b id="fs-win">0,00</b>
+          </div>
+          <div class="board-tilt" id="board-tilt">
+            <div class="board-bezel">
+              <div class="bezel-lights" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="canvas-wrap" id="canvas-wrap">
+                <div id="game-canvas" aria-label="Ігрове поле 6 на 5"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="message-strip" aria-live="polite"><span id="message">8+ ОДНАКОВИХ ФРУКТІВ БУДЬ-ДЕ — ВИГРАШ · КАСКАДИ ТРИВАЮТЬ, ПОКИ Є ВИГРАШІ</span></div>
+
+      <div class="control-bar">
+        <button class="icon-btn info-btn" id="info-button" aria-label="Правила гри та таблиця виплат">i</button>
+
+        <div class="readout">
+          <span class="readout-label">БАЛАНС</span>
+          <strong id="balance">5 000,00</strong>
+        </div>
+
+        <div class="readout readout--bet">
+          <span class="readout-label">СТАВКА</span>
+          <div class="bet-stepper">
+            <button id="bet-down" aria-label="Зменшити ставку">−</button>
+            <strong id="bet">2,00</strong>
+            <button id="bet-up" aria-label="Збільшити ставку">+</button>
+          </div>
+        </div>
+
+        <div class="readout readout--win">
+          <span class="readout-label">ВИГРАШ</span>
+          <strong id="win-amount">0,00</strong>
+        </div>
+
+        <div class="action-cluster">
+          <button class="round-btn" id="turbo-button" aria-pressed="false" title="Турбо">
+            <span>⚡</span><small>ТУРБО</small>
+          </button>
+          <button class="spin-button" id="spin-button" aria-label="Крутити (пробіл)">
+            <span class="spin-ring"></span>
+            <svg class="spin-arrows" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M32 10a22 22 0 0 1 21 15" />
+              <path d="M53 13v12H41" />
+              <path d="M32 54a22 22 0 0 1-21-15" />
+              <path d="M11 51V39h12" />
+            </svg>
+          </button>
+          <button class="round-btn" id="auto-button" aria-pressed="false" title="Автогра">
+            <span>⟳</span><small>АВТО</small>
+          </button>
+        </div>
+      </div>
+
+      <footer>ЛИШЕ ДЛЯ РОЗВАГИ · ЖОДНИХ РЕАЛЬНИХ ГРОШЕЙ · ПРОБІЛ — ОБЕРТ <span>© 2026 BANANA TUMBLE</span></footer>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <div class="modal-backdrop" id="modal" aria-hidden="true">
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" data-close aria-label="Закрити">×</button>
+        <div class="eyebrow">ПРАВИЛА ГРИ</div>
+        <h2 id="modal-title">Таблиця виплат</h2>
+        <p>Поле 6×5. Виплата — за <b>8 і більше</b> однакових фруктів у будь-якому місці. Після виграшу фрукти вибухають, а нові падають згори, доки є нові комбінації.</p>
+        <div class="paytable" id="paytable"></div>
+        <p><b>🌺 Квітка-скаттер:</b> 4 / 5 / 6+ = ×3 / ×5 / ×100 ставки та 10 фріспінів. У фріспінах 3+ квітки додають ще 5.</p>
+        <p><b>Сфери-множники</b> (×2 – ×100) з’являються лише у фріспінах. Якщо каскад приніс виграш, усі сфери на полі сумуються й множать його.</p>
+        <p class="modal-footnote">Кредити — демонстраційні. Гра не має грошових виплат.</p>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="buy-modal" aria-hidden="true">
+      <section class="modal-card modal-card--buy" role="dialog" aria-modal="true" aria-labelledby="buy-title">
+        <button class="modal-close" data-close aria-label="Закрити">×</button>
+        <div class="buy-flower">🌺</div>
+        <h2 id="buy-title">Купити 10 фріспінів?</h2>
+        <p>Вартість: <b id="buy-modal-price">200,00</b> демо-кредитів (×100 ставки)</p>
+        <div class="modal-actions">
+          <button class="ghost-btn" data-close>Скасувати</button>
+          <button class="gold-btn" id="buy-confirm">Купити</button>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
